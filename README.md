@@ -1,12 +1,12 @@
 # vcr-http-proxy
 
-Proxy reverso HTTP local escrito apenas com a biblioteca padrao do Python 3.13. Grava e reproduz interacoes em SQLite com exportacao JSON, sanitizacao de segredos e injecao de falhas por rota.
+Proxy reverso HTTP local escrito apenas com a biblioteca padrão do Python 3.13. Grava e reproduz interacoes em SQLite com exportação JSON, sanitizacao de segredos e injecao de falhas por rota.
 
 ## Fluxo de Trabalho
 
 ### 1. Gravar interacoes de uma API
 
-Inicie o proxy em modo `record` apontando para o servidor alvo. O bind padrao e `127.0.0.1`:
+Inicie o proxy em modo `record` apontando para o servidor alvo. O bind padrão e `127.0.0.1`:
 
 ```bash
 python3 -m vcr_proxy.cli \
@@ -21,13 +21,13 @@ Durante a gravacao, o cliente recebe a resposta real do upstream com o header `X
 - Headers sensiveis (`Authorization`, `Cookie`, `Set-Cookie`, `X-API-Key`, `X-Auth-Token`, `X-CSRF-Token` e similares).
 - Campos JSON sensiveis em qualquer profundidade (`password`, `secret`, `token`, `access_token`, `api_key`, `client_secret`, etc.).
 - Campos de formularios `application/x-www-form-urlencoded`.
-- Parametros sensiveis de query string (`api_key`, `token`, `signature`, `auth`), alem de ordenar os pares para matching deterministico.
+- Parâmetros sensiveis de query string (`api_key`, `token`, `signature`, `auth`), além de ordenar os pares para matching deterministico.
 
-Payloads binarios sao preservados sem decodificacao de texto.
+Payloads binarios são preservados sem decodificacao de texto.
 
 ### 2. Exportar e versionar cassetes limpos
 
-Para versionar fixtures no repositorio em vez do arquivo binario SQLite:
+Para versionar fixtures no repositório em vez do arquivo binário SQLite:
 
 ```bash
 python3 -m vcr_proxy.cli \
@@ -58,11 +58,11 @@ python3 -m vcr_proxy.cli \
 ```
 
 - Hit retorna a resposta gravada com `X-VCR-Replay: hit`.
-- Miss retorna `501 Not Implemented` com JSON informando metodo, target normalizado e `request_key`.
+- Miss retorna `501 Not Implemented` com JSON informando método, target normalizado e `request_key`.
 
 Para encaminhar trafego sem ler nem gravar o cassete, use `--mode passthrough`.
 
-### 4. Simular falhas e latencia
+### 4. Simular falhas e latência
 
 Via linha de comando:
 
@@ -93,7 +93,7 @@ Ou via arquivo JSON (`--fault-config faults.json`):
 
 Respostas sinteticas incluem `X-VCR-Fault: true`.
 
-### 5. Inspecionar metricas
+### 5. Inspecionar métricas
 
 O endpoint administrativo `/__vcr/stats` expoe contadores de requests, hits, misses, falhas injetadas e total de registros no cassete. Se `--admin-token` (ou `VCR_ADMIN_TOKEN`) for definido, envie `X-VCR-Token` ou `Authorization: Bearer <token>`.
 
@@ -103,10 +103,10 @@ curl -H "X-VCR-Token: $VCR_ADMIN_TOKEN" http://127.0.0.1:8080/__vcr/stats
 
 ## Seguranca
 
-- Bind padrao restrito a `127.0.0.1`.
-- Limite de corpo de requisicao configuravel via `--max-body-bytes` (padrao: 10 MB, retornando `413`).
+- Bind padrão restrito a `127.0.0.1`.
+- Limite de corpo de requisicao configurável via `--max-body-bytes` (padrão: 10 MB, retornando `413`).
 - Queries SQL parametrizadas com placeholders `?`.
-- Comparacao de token administrativo em tempo constante com `hmac.compare_digest`.
+- Comparação de token administrativo em tempo constante com `hmac.compare_digest`.
 - Headers `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` e `Content-Security-Policy` nas respostas administrativas, erros e falhas injetadas.
 
 ## Testes
@@ -115,6 +115,6 @@ curl -H "X-VCR-Token: $VCR_ADMIN_TOKEN" http://127.0.0.1:8080/__vcr/stats
 python3 -m unittest discover -s tests -v
 ```
 
-## Licenca
+## Licença
 
 MIT - 2026 Carlos. Veja [LICENSE](LICENSE).
